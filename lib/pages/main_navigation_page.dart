@@ -1,7 +1,10 @@
+// Navigasi utama SmartKasir: 4 tab aktif
 import 'package:flutter/material.dart';
+
 import 'dashboard_page.dart';
 import 'transaksi_pos_page.dart';
 import 'riwayat_transaksi_page.dart';
+import 'profil_toko_page.dart';
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -11,18 +14,22 @@ class MainNavigationPage extends StatefulWidget {
 }
 
 class _MainNavigationPageState extends State<MainNavigationPage> {
+  // Indeks tab aktif (0 = Beranda)
   int _currentIndex = 0;
 
+  // Empat halaman utama, urutannya harus sama dengan item navigasi
   final List<Widget> _pages = [
-    const DashboardPage(),
-    const TransaksiPosPage(),
-    const RiwayatTransaksiPage(),
-    const _TabTokoPlaceholder(),
-  ];
+  const DashboardPage(),
+  const TransaksiPosPage(),
+  RiwayatTransaksiPage(),
+  const ProfilTokoPage(),
+];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Hanya halaman aktif yang dibangun, sehingga stok dan omzet
+      // selalu dimuat ulang dari SQLite setiap pindah tab
       body: _pages[_currentIndex],
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
@@ -36,11 +43,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
+          onTap: (index) => setState(() => _currentIndex = index),
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
           selectedItemColor: const Color(0xFF1E3A8A),
@@ -72,29 +75,6 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
               label: 'Toko',
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _TabTokoPlaceholder extends StatelessWidget {
-  const _TabTokoPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profil Toko & Pengaturan'),
-        centerTitle: true,
-      ),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Halaman Profil Toko / Pengaturan siap dihubungkan.',
-            textAlign: TextAlign.center,
-          ),
         ),
       ),
     );
